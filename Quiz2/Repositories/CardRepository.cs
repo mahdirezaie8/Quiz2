@@ -1,12 +1,7 @@
 ﻿using Quiz2.Contact.Irepository;
+using Quiz2.Dto;
 using Quiz2.entity;
 using Quiz2.Infrastructure;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace Quiz2.Repositories
 {
     public class CardRepository: ICardRepository
@@ -42,6 +37,19 @@ namespace Quiz2.Repositories
                 oldcard.FaildedAttempts= card.FaildedAttempts;
             }
             _context.SaveChanges();
+        }
+        public void Savechange()
+        {
+            _context.SaveChanges();
+        }
+        public CardProfileDto? GetProfile(string cardnumber)
+        {
+            var profile = _context.Cards.Where(x => x.CardNumber == cardnumber).Select(x => new CardProfileDto
+            {
+                CardNumber = x.CardNumber,
+                HolderName = x.HolderName,
+            }).FirstOrDefault();
+            return profile;
         }
 
     }

@@ -1,10 +1,5 @@
-﻿using Quiz2.entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using Quiz2.Dto;
+using Quiz2.entity;
 namespace Quiz2.Contact.Irepository
 {
     public interface ICardRepository
@@ -13,5 +8,7 @@ namespace Quiz2.Contact.Irepository
         public List<Card> GetCards();
         public Card GetCard(string Cardnumber);
         public void UpdateCard(Card card);
+        public void Savechange();
+        public CardProfileDto GetProfile(string cardnumber);
     }
 }

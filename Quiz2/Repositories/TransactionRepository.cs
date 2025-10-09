@@ -2,13 +2,6 @@
 using Quiz2.Dto;
 using Quiz2.entity;
 using Quiz2.Infrastructure;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Transactions;
-
 namespace Quiz2.Repositories
 {
     public class TransactionRepository: ITransactionRepository
@@ -55,6 +48,11 @@ namespace Quiz2.Repositories
                 IsSuccessful = x.IsSuccessful,
             }).ToList();
             return transaction;
+        }
+        public float GetSumAmount(string CardNumber)
+        {
+            var sumAmount = _context.Transactions.Where(x => x.SourceCardNumber == CardNumber && x.TransactionDate.Date == DateTime.Now.Date).Sum(x => x.Amount);
+            return sumAmount;
         }
     }
 }
